@@ -3,43 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>pokemiaya - 精靈球極速製作工廠 & 密阿雷野生特區</title>
+    <title>pokemiaya - 精靈球工廠 & 密阿雷野生特區</title>
     <script src="https://tailwindcss.com"></script>
     <script src="https://unpkg.com"></script>
     <style>
         .btn-press { transition: all 0.12s ease; }
         .btn-press:active { transform: scale(0.95); }
         .btn-disabled { opacity: 0.45; cursor: not-allowed; }
-
-        .login-gradient-card {
-            background: linear-gradient(135deg, #b866a8 0%, #7d79ba 48%, #4da0c9 100%);
-        }
-
-        @keyframes wobble {
-            0%, 100% { transform: rotate(0deg) scale(1); }
-            20% { transform: rotate(-22deg) scale(1.12); }
-            40% { transform: rotate(22deg) scale(1.12); }
-            60% { transform: rotate(-14deg) scale(1.06); }
-            80% { transform: rotate(14deg) scale(1.06); }
-        }
+        .login-gradient-card { background: linear-gradient(135deg, #b866a8 0%, #7d79ba 48%, #4da0c9 100%); }
+        @keyframes wobble { 0%,100%{transform:rotate(0) scale(1)} 25%{transform:rotate(-20deg) scale(1.1)} 75%{transform:rotate(20deg) scale(1.1)} }
         .animate-wobble { animation: wobble 0.45s ease-in-out; }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-5px); }
-        }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
         .animate-float { animation: float 2.4s ease-in-out infinite; }
-
-        .shiny-glow {
-            box-shadow: 0 0 22px rgba(250, 204, 21, 0.75);
-            border-color: #eab308 !important;
-        }
-
-        .sprite-pixel {
-            image-rendering: pixelated;
-            image-rendering: crisp-edges;
-        }
-
+        .shiny-glow { box-shadow: 0 0 22px rgba(250, 204, 21, 0.75); border-color: #eab308 !important; }
+        .sprite-pixel { image-rendering: pixelated; }
         body.mobile-mode .mobile-tab-hidden { display: none !important; }
         body.mobile-mode { padding-top: 3.5rem; padding-bottom: 4.75rem; }
         body.mobile-mode #main-layout-grid { max-width: 32rem; grid-template-columns: 1fr; }
@@ -49,123 +26,108 @@
 
     <!-- 登入 / 註冊畫面 -->
     <div id="auth-screen" class="w-full max-w-[380px] my-6">
-        <div class="login-gradient-card rounded-2xl shadow-2xl px-7 pt-9 pb-8 text-center text-white relative">
+        <div class="login-gradient-card rounded-2xl shadow-2xl px-7 pt-9 pb-8 text-center text-white">
             <div class="text-xs font-black tracking-[0.2em] uppercase text-white/80 mb-3">POKEMIAYA</div>
-
-            <div class="w-24 h-24 mx-auto mb-7 rounded-full bg-white flex items-center justify-center shadow-lg">
+            <div class="w-24 h-24 mx-auto mb-6 rounded-full bg-white flex items-center justify-center shadow-lg">
                 <div class="w-[88px] h-[88px] rounded-full bg-[#0a3656] flex flex-col items-center justify-end overflow-hidden pt-3">
                     <div class="w-7 h-7 rounded-full bg-white mb-1.5"></div>
                     <div class="w-14 h-7 rounded-t-full bg-white"></div>
                 </div>
             </div>
 
-            <form id="auth-form" class="space-y-4">
-                <div class="relative flex items-center bg-white rounded-lg shadow-sm overflow-hidden">
-                    <span class="pl-3.5 pr-2.5 text-slate-400">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
-                        </svg>
-                    </span>
-                    <input type="text" id="input-username" required maxlength="16" placeholder="USER NAME / 訓練家帳號"
-                        class="w-full py-3 pr-3.5 text-xs sm:text-sm font-bold text-slate-700 placeholder-slate-400 focus:outline-none">
-                </div>
+            <div class="flex bg-black/20 p-1 rounded-lg mb-4 text-xs font-bold">
+                <button type="button" id="tab-login" class="flex-1 py-1.5 rounded-md bg-white text-[#0a3656] shadow">登入 (LOGIN)</button>
+                <button type="button" id="tab-register" class="flex-1 py-1.5 rounded-md text-white/90">建立新帳號</button>
+            </div>
 
-                <div class="relative flex items-center bg-white rounded-lg shadow-sm overflow-hidden">
-                    <span class="pl-3.5 pr-2.5 text-slate-400">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
-                        </svg>
-                    </span>
-                    <input type="password" id="input-password" required maxlength="20" placeholder="PASSWORD / 密碼"
-                        class="w-full py-3 pr-3.5 text-xs sm:text-sm font-bold text-slate-700 placeholder-slate-400 focus:outline-none">
-                </div>
-
-                <div class="flex items-center justify-between text-[11px] pt-0.5 px-0.5">
-                    <label class="flex items-center gap-1.5 cursor-pointer select-none font-bold tracking-wide text-white/95">
-                        <input type="checkbox" id="chk-remember" checked class="w-3.5 h-3.5 accent-[#0a3656] rounded-xs cursor-pointer">
+            <form id="auth-form" class="space-y-3.5">
+                <input type="text" id="input-username" required maxlength="16" placeholder="訓練家帳號名稱"
+                    class="w-full px-4 py-3 rounded-lg bg-white text-xs sm:text-sm font-bold text-slate-700 placeholder-slate-400 focus:outline-none">
+                <input type="password" id="input-password" required maxlength="20" placeholder="密碼"
+                    class="w-full px-4 py-3 rounded-lg bg-white text-xs sm:text-sm font-bold text-slate-700 placeholder-slate-400 focus:outline-none">
+                <div class="flex items-center justify-between text-[11px] px-0.5">
+                    <label class="flex items-center gap-1.5 cursor-pointer font-bold text-white/95">
+                        <input type="checkbox" id="chk-remember" checked class="w-3.5 h-3.5 accent-[#0a3656]">
                         <span>REMEMBER ME</span>
                     </label>
-                    <button type="button" id="btn-switch-auth-mode" class="font-bold text-[#082f4d] hover:text-white underline transition">
-                        建立新帳號 (REGISTER)
-                    </button>
                 </div>
-
-                <p id="auth-error" class="text-xs bg-red-600/90 text-white py-1.5 px-3 rounded-lg font-bold hidden"></p>
-
-                <div class="pt-2">
-                    <button type="submit" id="btn-auth-submit"
-                        class="btn-press w-4/5 mx-auto block bg-[#0a3656] hover:bg-[#07263d] text-white py-3 rounded-lg font-bold text-base tracking-[0.15em] shadow-lg">
-                        LOGIN
-                    </button>
-                </div>
+                <p id="auth-error" class="text-xs bg-red-600 text-white py-1.5 px-3 rounded-lg font-bold hidden"></p>
+                <button type="submit" id="btn-auth-submit"
+                    class="btn-press w-full bg-[#0a3656] hover:bg-[#07263d] text-white py-3 rounded-lg font-bold text-sm tracking-widest shadow-lg">
+                    LOGIN
+                </button>
             </form>
 
-            <div class="mt-6 pt-3 border-t border-white/20 flex justify-center">
-                <button type="button" id="btn-open-admin-login" class="text-[11px] text-white/75 hover:text-white font-bold flex items-center gap-1">
-                    🛡️ 全球帳號管理後台
-                </button>
+            <div class="mt-5 pt-3 border-t border-white/20">
+                <button type="button" id="btn-open-admin-login" class="text-[11px] text-white/80 hover:text-white font-bold">🛡️ 全球帳號管理後台</button>
             </div>
         </div>
     </div>
 
     <!-- 遊戲主畫面 -->
     <div id="game-wrapper" class="hidden w-full flex flex-col items-center self-start">
-
-        <header id="mobile-sticky-hud" class="hidden fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm px-3 py-2">
+        <header id="mobile-sticky-hud" class="hidden fixed top-0 left-0 right-0 z-40 bg-white/95 border-b border-slate-200 px-3 py-2">
             <div class="max-w-lg mx-auto flex items-center justify-between gap-1.5 text-xs font-extrabold">
-                <span class="bg-green-50 text-green-700 border border-green-200 px-2 py-1 rounded-lg">🟢 <span id="hud-apricorn">0</span></span>
-                <span class="bg-blue-50 text-blue-700 border border-blue-200 px-2 py-1 rounded-lg">🪨 <span id="hud-stone">0</span></span>
-                <span class="bg-red-50 text-red-700 border border-red-200 px-2 py-1 rounded-lg">🔴 <span id="hud-ball">0</span></span>
-                <span class="bg-yellow-50 text-yellow-700 border border-yellow-200 px-2 py-1 rounded-lg truncate">💰 <span id="hud-money">0</span></span>
-                <button id="btn-hud-desktop" type="button" class="btn-press bg-slate-800 text-white px-2.5 py-1 rounded-lg text-[11px] shrink-0">
-                    🖥️ 雙欄
-                </button>
+                <span class="bg-green-50 text-green-700 px-2 py-1 rounded">🟢 <span id="hud-apricorn">0</span></span>
+                <span class="bg-blue-50 text-blue-700 px-2 py-1 rounded">🪨 <span id="hud-stone">0</span></span>
+                <span class="bg-red-50 text-red-700 px-2 py-1 rounded">🔴 <span id="hud-ball">0</span></span>
+                <span class="bg-yellow-50 text-yellow-700 px-2 py-1 rounded">💰 <span id="hud-money">0</span></span>
+                <button id="btn-hud-desktop" type="button" class="bg-slate-800 text-white px-2.5 py-1 rounded text-[11px]">🖥️ 雙欄</button>
             </div>
         </header>
 
-        <div id="top-mode-bar" class="w-full max-w-6xl mb-3 flex flex-wrap items-center justify-between gap-2 bg-white px-4 py-2.5 rounded-2xl shadow-sm border border-slate-200">
+        <div class="w-full max-w-6xl mb-3 flex flex-wrap items-center justify-between gap-2 bg-white px-4 py-2.5 rounded-2xl shadow-sm border border-slate-200">
             <div class="flex flex-wrap items-center gap-2">
-                <span class="text-sm sm:text-base font-black text-red-600">🔴 pokemiaya</span>
-                <span class="text-xs bg-red-100 text-red-700 font-bold px-2.5 py-0.5 rounded-full">
-                    🧢 <span id="display-username"></span>
-                </span>
-                <span class="text-xs bg-sky-100 text-sky-700 font-bold px-2.5 py-0.5 rounded-full">
-                    ⏱️ 遊玩：<span id="playtime-display">0分0秒</span>
-                </span>
+                <span class="text-sm font-black text-red-600">🔴 pokemiaya</span>
+                <span class="text-xs bg-red-100 text-red-700 font-bold px-2.5 py-0.5 rounded-full">🧢 <span id="display-username"></span></span>
+                <span class="text-xs bg-sky-100 text-sky-700 font-bold px-2.5 py-0.5 rounded-full">⏱️ 遊玩：<span id="playtime-display">0分0秒</span></span>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-                <button id="btn-toggle-view-mode" type="button" class="btn-press bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-xs">
-                    📱 手機模式
-                </button>
-                <button id="btn-open-admin-game" type="button" class="btn-press bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold px-3 py-1.5 rounded-xl">
-                    🛡️ 管理後台
-                </button>
-                <button id="btn-reset" type="button" class="text-xs text-slate-400 hover:text-red-500 underline px-1">重置</button>
-                <button id="btn-logout" type="button" class="btn-press bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold px-2.5 py-1.5 rounded-xl">登出</button>
+                <button id="btn-toggle-view-mode" type="button" class="btn-press bg-indigo-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl">📱 手機模式</button>
+                <button id="btn-open-admin-game" type="button" class="btn-press bg-slate-800 text-amber-300 text-xs font-bold px-3 py-1.5 rounded-xl">🛡️ 後台</button>
+                <button id="btn-reset" type="button" class="text-xs text-slate-400 hover:text-red-500 underline">重置</button>
+                <button id="btn-logout" type="button" class="btn-press bg-slate-200 text-slate-700 text-xs font-bold px-2.5 py-1.5 rounded-xl">登出</button>
             </div>
         </div>
 
         <div class="w-full max-w-6xl mb-3">
-            <p id="message" class="text-xs sm:text-sm font-bold text-center text-slate-700 bg-white border border-slate-200 px-4 py-2 rounded-2xl shadow-xs truncate">
-                歡迎來到 pokemiaya！先採集球果與玉石製作精靈球吧！
-            </p>
+            <p id="message" class="text-xs sm:text-sm font-bold text-center text-slate-700 bg-white border border-slate-200 px-4 py-2 rounded-2xl truncate">歡迎來到 pokemiaya！</p>
         </div>
 
         <div id="main-layout-grid" class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+            <!-- 左欄：工廠 -->
+            <section id="panel-factory" class="bg-white p-5 rounded-2xl shadow-xl border-t-8 border-red-500 space-y-4">
+                <h2 class="text-xl font-black text-center">🔴 精靈球極速製作工廠 🔴</h2>
 
-            <!-- 左欄：精靈球極速製作工廠 -->
-            <section id="panel-factory" class="bg-white p-5 sm:p-6 rounded-2xl shadow-xl border-t-8 border-red-500 space-y-4">
-                <div class="text-center">
-                    <h2 class="text-xl sm:text-2xl font-black text-slate-800">🔴 精靈球極速製作工廠 🔴</h2>
-                    <p class="text-xs text-slate-500 mt-0.5">量產精靈球、領取禮物、解鎖 2 分鐘掛機收成！</p>
-                </div>
-
-                <!-- 掛機收成按鈕（玩滿 2 分鐘解鎖，全額不除 3） -->
                 <div class="bg-orange-50 border border-orange-200 rounded-xl p-3 flex flex-wrap justify-between items-center gap-2">
                     <div>
                         <div class="text-xs font-black text-orange-800 flex items-center gap-1.5">
-                            <span>⏳ 大牙狸掛機收成（全額不除3）</span>
+                            <span>⏳ 掛機收成（全額不除3）</span>
                             <span id="afk-unlock-badge" class="text-[10px] bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full">🔒 未解鎖</span>
                         </div>
-                        <p id="afk-status-text" class="text-[11px] text-slate-600 mt-0.5">累積遊玩滿 2 分鐘（120秒）即可解鎖掛機收成按鈕！</p>
+                        <p id="afk-status-text" class="text-[11px] text-slate-600 mt-0.5">玩滿 2 分鐘（120秒）即可解鎖掛機收成按鈕！</p>
                     </div>
+                    <button id="btn-claim-afk" type="button" disabled class="btn-press btn-disabled bg-orange-500 text-white font-bold text-xs px-3 py-2 rounded-xl">🔒 玩滿 2 分鐘解鎖</button>
+                </div>
+
+                <div class="bg-rose-50 border border-rose-200 rounded-xl p-3 space-y-2">
+                    <div class="flex justify-between text-xs font-bold text-rose-800">
+                        <span>🎁 禮物中心</span><span>禮包碼：POKE2026 / ZA666</span>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button id="btn-daily-gift" type="button" class="btn-press bg-rose-500 text-white px-3 py-1.5 rounded-lg text-xs font-bold">🎁 每日禮物 (+1500₽/+15素材)</button>
+                        <div class="flex flex-1 min-w-[150px] gap-1.5">
+                            <input type="text" id="input-gift-code" placeholder="輸入禮包碼..." class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-rose-200 text-xs uppercase">
+                            <button id="btn-redeem-code" type="button" class="btn-press bg-pink-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold">兌換</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5 text-center">
+                    <div class="bg-green-50 p-3 rounded-xl border border-green-200"><p class="text-xs text-green-700 font-bold">🟢 綠色球果</p><p class="text-2xl font-black text-green-600" id="apricorn-count">0</p></div>
+                    <div class="bg-blue-50 p-3 rounded-xl border border-blue-200"><p class="text-xs text-blue-700 font-bold">🪨 堅硬玉石</p><p class="text-2xl font-black text-blue-600" id="stone-count">0</p></div>
+                    <div class="bg-red-50 p-3 rounded-xl border border-red-200"><p class="text-xs text-red-700 font-bold">🔴 精靈球</p><p class="text-2xl font-black text-red-600" id="ball-count">0</p></div>
+                    <div class="bg-yellow-50 p-3 rounded-xl border border-yellow-200"><p class="text-xs text-yellow-700 font-bold">💰 資金 (₽)</p><p class="text-2xl font-black text-yellow-600" id="money-count">0</p></div>
+                </div>
+
+                <div class="space-y-2.5">
