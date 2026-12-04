@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pokemiaya - 精靈球極速製作工廠 & 密阿雷野生特區</title>
+    <script src="https://tailwindcss.com"></script>
+    <script src="https://unpkg.com"></script>
+    <style>
+        .btn-press { transition: all 0.12s ease; }
+        .btn-press:active { transform: scale(0.95); }
+        .btn-disabled { opacity: 0.45; cursor: not-allowed; }
+
+        @keyframes wobble {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            20% { transform: rotate(-22deg) scale(1.12); }
+            40% { transform: rotate(22deg) scale(1.12); }
+            60% { transform: rotate(-14deg) scale(1.06); }
+            80% { transform: rotate(14deg) scale(1.06); }
+        }
+        .animate-wobble { animation: wobble 0.45s ease-in-out; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        .animate-float { animation: float 2.4s ease-in-out infinite; }
+
+        .shiny-glow {
+            box-shadow: 0 0 22px rgba(250, 204, 21, 0.75);
+            border-color: #eab308 !important;
+        }
+
+        .sprite-pixel {
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+        }
+
+        @keyframes floatUpFade {
+            0% { opacity: 1; transform: translate(-50%, 0) scale(0.95); }
+            100% { opacity: 0; transform: translate(-50%, -26px) scale(1.08); }
+        }
+        .animate-float-up { animation: floatUpFade 0.85s ease-out forwards; }
+
+        body.mobile-mode .mobile-tab-hidden { display: none !important; }
+        body.mobile-mode { padding-top: 3.5rem; padding-bottom: 4.75rem; }
+        body.mobile-mode #main-layout-grid { max-width: 32rem; grid-template-columns: 1fr; }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen text-slate-800 font-sans p-3 sm:p-5 flex flex-col items-center">
+
+    <!-- ========================================================== -->
+    <!-- 登入 / 註冊畫面 -->
+    <!-- ========================================================== -->
+    <div id="auth-screen" class="bg-white p-6 sm:p-8 rounded-2xl shadow-xl w-full max-w-md text-center border-t-8 border-red-500 my-8">
+        <div class="inline-block bg-red-100 text-red-600 text-xs font-black px-3 py-1 rounded-full mb-2 tracking-wider">POKEMIAYA</div>
+        <h1 class="text-2xl font-black mb-1 text-slate-800">🔴 pokemiaya 🔴</h1>
+        <p class="text-sm text-slate-500 mb-6">精靈球極速製作工廠 & 密阿雷野生特區</p>
+
+        <div class="flex bg-slate-100 p-1 rounded-xl mb-5">
+            <button id="tab-login" type="button" class="flex-1 py-2 rounded-lg font-bold text-sm bg-white text-slate-800 shadow-sm transition">
+                登入帳號
+            </button>
+            <button id="tab-register" type="button" class="flex-1 py-2 rounded-lg font-bold text-sm text-slate-500 hover:text-slate-700 transition">
+                建立新帳號
+            </button>
+        </div>
+
+        <form id="auth-form" class="space-y-4 text-left">
+            <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">訓練家帳號名稱</label>
+                <input type="text" id="input-username" required maxlength="16" placeholder="請輸入帳號（例如：小智）"
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-red-500 text-sm">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">密碼</label>
+                <input type="password" id="input-password" required maxlength="20" placeholder="請輸入密碼"
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-red-500 text-sm">
+            </div>
+            <p id="auth-error" class="text-xs text-red-500 font-bold hidden"></p>
+            <button type="submit" id="btn-auth-submit"
+                class="btn-press w-full bg-red-500 text-white py-3 rounded-xl font-bold hover:bg-red-600 shadow-md text-sm">
+                立即進入 pokemiaya
+            </button>
+        </form>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex justify-center">
+            <button type="button" id="btn-open-admin-login" class="text-xs text-slate-400 hover:text-slate-700 font-bold flex items-center gap-1">
+                🛡️ 全球帳號管理後台
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- 遊戲主畫面（登入後顯示） -->
+    <!-- ========================================================== -->
+    <div id="game-wrapper" class="hidden w-full flex flex-col items-center">
+
+        <!-- 📱 手機行動模式：頂部固定迷你資源狀態列 -->
+        <header id="mobile-sticky-hud" class="hidden fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm px-3 py-2">
+            <div class="max-w-lg mx-auto flex items-center justify-between gap-1.5 text-xs font-extrabold">
+                <span class="bg-green-50 text-green-700 border border-green-200 px-2 py-1 rounded-lg">🟢 <span id="hud-apricorn">0</span></span>
+                <span class="bg-blue-50 text-blue-700 border border-blue-200 px-2 py-1 rounded-lg">🪨 <span id="hud-stone">0</span></span>
+                <span class="bg-red-50 text-red-700 border border-red-200 px-2 py-1 rounded-lg">🔴 <span id="hud-ball">0</span></span>
+                <span class="bg-yellow-50 text-yellow-700 border border-yellow-200 px-2 py-1 rounded-lg truncate">💰 <span id="hud-money">0</span></span>
+                <button id="btn-hud-desktop" type="button" class="btn-press bg-slate-800 text-white px-2.5 py-1 rounded-lg text-[11px] shrink-0">
+                    🖥️ 雙欄
+                </button>
+            </div>
+        </header>
+
+        <!-- 頂部導覽與帳號狀態列 -->
+        <div id="top-mode-bar" class="w-full max-w-6xl mb-3 flex flex-wrap items-center justify-between gap-2 bg-white px-4 py-2.5 rounded-2xl shadow-sm border border-slate-200">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm sm:text-base font-black text-red-600">🔴 pokemiaya</span>
+                <span class="text-xs bg-red-100 text-red-700 font-bold px-2.5 py-0.5 rounded-full">
+                    🧢 <span id="display-username"></span>
+                </span>
+                <span class="text-xs bg-sky-100 text-sky-700 font-bold px-2.5 py-0.5 rounded-full">
+                    ⏱️ 遊玩：<span id="playtime-display">0分0秒</span>
+                </span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button id="btn-toggle-view-mode" type="button" class="btn-press bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-xs">
+                    📱 手機模式
+                </button>
+                <button id="btn-open-admin-game" type="button" class="btn-press bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold px-3 py-1.5 rounded-xl">
+                    🛡️ 管理後台
+                </button>
+                <button id="btn-reset" type="button" class="text-xs text-slate-400 hover:text-red-500 underline px-1">重置</button>
+                <button id="btn-logout" type="button" class="btn-press bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold px-2.5 py-1.5 rounded-xl">登出</button>
+            </div>
+        </div>
+
+        <!-- 全局通知訊息條 -->
+        <div class="w-full max-w-6xl mb-3">
+            <p id="message" class="text-xs sm:text-sm font-bold text-center text-slate-700 bg-white border border-slate-200 px-4 py-2 rounded-2xl shadow-xs truncate">
+                歡迎來到 pokemiaya！先採集球果與玉石製作精靈球吧！
+            </p>
+        </div>
+
+        <!-- 雙欄主容器 -->
+        <div id="main-layout-grid" class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+
+            <!-- ========================================================== -->
+            <!-- 左欄：🔴 精靈球極速製作工廠 -->
+            <!-- ========================================================== -->
+            <section id="panel-factory" class="bg-white p-5 sm:p-6 rounded-2xl shadow-xl border-t-8 border-red-500 space-y-4">
+                <div class="text-center">
+                    <h2 class="text-xl sm:text-2xl font-black text-slate-800">🔴 精靈球極速製作工廠 🔴</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">量產精靈球、領取禮物、解鎖 2 分鐘掛機收成！</p>
+                </div>
+
+                <!-- ⏳ 掛機收成按鈕（玩滿 2 分鐘解鎖，100% 全額計算不除 3） -->
+                <div class="bg-orange-50 border border-orange-200 rounded-xl p-3 flex flex-wrap justify-between items-center gap-2">
+                    <div>
+                        <div class="text-xs font-black text-orange-800 flex items-center gap-1.5">
+                            <span>⏳ 大牙狸掛機收成（全額不除3）</span>
+                            <span id="afk-unlock-badge" class="text-[10px] bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full">🔒 未解鎖</span>
+                        </div>
+                        <p id="afk-status-text" class="text-[11px] text-slate-600 mt-0.5">累積遊玩滿 2 分鐘（120秒）即可解鎖掛機收成按鈕！</p>
+                    </div>
+                    <button id="btn-claim-afk" type="button" disabled
+                        class="btn-press btn-disabled bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs px-3 py-2 rounded-xl shadow-xs shrink-0">
+                        🔒 玩滿 2 分鐘解鎖
+                    </button>
+                </div>
+
+                <!-- 🎁 每日禮物與禮包碼 -->
+                <div class="bg-rose-50 border border-rose-200 rounded-xl p-3 space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-rose-800">🎁 pokemiaya 禮物中心</span>
+                        <span class="text-[10px] text-rose-500 font-bold">禮包碼：POKE2026 / ZA666</span>
+                    </div>
