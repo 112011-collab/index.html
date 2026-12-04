@@ -11,7 +11,6 @@
         .btn-press:active { transform: scale(0.95); }
         .btn-disabled { opacity: 0.45; cursor: not-allowed; }
 
-        /* 參考設計圖的紫粉藍漸層登入卡片 */
         .login-gradient-card {
             background: linear-gradient(135deg, #b866a8 0%, #7d79ba 48%, #4da0c9 100%);
         }
@@ -48,15 +47,11 @@
 </head>
 <body class="bg-slate-100 min-h-screen text-slate-800 font-sans p-3 sm:p-5 flex flex-col items-center justify-center">
 
-    <!-- ========================================================== -->
-    <!-- 🎨 依照設計圖風格打造的 pokemiaya 漸層登入 / 註冊卡片 -->
-    <!-- ========================================================== -->
+    <!-- 登入 / 註冊畫面 -->
     <div id="auth-screen" class="w-full max-w-[380px] my-6">
         <div class="login-gradient-card rounded-2xl shadow-2xl px-7 pt-9 pb-8 text-center text-white relative">
-            <!-- 頂部品牌名稱 -->
             <div class="text-xs font-black tracking-[0.2em] uppercase text-white/80 mb-3">POKEMIAYA</div>
 
-            <!-- 圓形深藍色訓練家頭像（還原設計圖造型） -->
             <div class="w-24 h-24 mx-auto mb-7 rounded-full bg-white flex items-center justify-center shadow-lg">
                 <div class="w-[88px] h-[88px] rounded-full bg-[#0a3656] flex flex-col items-center justify-end overflow-hidden pt-3">
                     <div class="w-7 h-7 rounded-full bg-white mb-1.5"></div>
@@ -65,7 +60,6 @@
             </div>
 
             <form id="auth-form" class="space-y-4">
-                <!-- 帳號輸入框（白色底 + 左側人像圖示） -->
                 <div class="relative flex items-center bg-white rounded-lg shadow-sm overflow-hidden">
                     <span class="pl-3.5 pr-2.5 text-slate-400">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
@@ -76,7 +70,6 @@
                         class="w-full py-3 pr-3.5 text-xs sm:text-sm font-bold text-slate-700 placeholder-slate-400 focus:outline-none">
                 </div>
 
-                <!-- 密碼輸入框（白色底 + 左側鎖頭圖示） -->
                 <div class="relative flex items-center bg-white rounded-lg shadow-sm overflow-hidden">
                     <span class="pl-3.5 pr-2.5 text-slate-400">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
@@ -87,7 +80,6 @@
                         class="w-full py-3 pr-3.5 text-xs sm:text-sm font-bold text-slate-700 placeholder-slate-400 focus:outline-none">
                 </div>
 
-                <!-- REMEMBER ME 與 建立新帳號 / 登入切換列 -->
                 <div class="flex items-center justify-between text-[11px] pt-0.5 px-0.5">
                     <label class="flex items-center gap-1.5 cursor-pointer select-none font-bold tracking-wide text-white/95">
                         <input type="checkbox" id="chk-remember" checked class="w-3.5 h-3.5 accent-[#0a3656] rounded-xs cursor-pointer">
@@ -100,7 +92,6 @@
 
                 <p id="auth-error" class="text-xs bg-red-600/90 text-white py-1.5 px-3 rounded-lg font-bold hidden"></p>
 
-                <!-- 深藍色大 LOGIN 按鈕（還原設計圖造型） -->
                 <div class="pt-2">
                     <button type="submit" id="btn-auth-submit"
                         class="btn-press w-4/5 mx-auto block bg-[#0a3656] hover:bg-[#07263d] text-white py-3 rounded-lg font-bold text-base tracking-[0.15em] shadow-lg">
@@ -109,7 +100,6 @@
                 </div>
             </form>
 
-            <!-- 底部管理員入口 -->
             <div class="mt-6 pt-3 border-t border-white/20 flex justify-center">
                 <button type="button" id="btn-open-admin-login" class="text-[11px] text-white/75 hover:text-white font-bold flex items-center gap-1">
                     🛡️ 全球帳號管理後台
@@ -118,12 +108,9 @@
         </div>
     </div>
 
-    <!-- ========================================================== -->
-    <!-- 遊戲主畫面（登入後顯示） -->
-    <!-- ========================================================== -->
+    <!-- 遊戲主畫面 -->
     <div id="game-wrapper" class="hidden w-full flex flex-col items-center self-start">
 
-        <!-- 📱 手機行動模式：頂部固定迷你資源狀態列 -->
         <header id="mobile-sticky-hud" class="hidden fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm px-3 py-2">
             <div class="max-w-lg mx-auto flex items-center justify-between gap-1.5 text-xs font-extrabold">
                 <span class="bg-green-50 text-green-700 border border-green-200 px-2 py-1 rounded-lg">🟢 <span id="hud-apricorn">0</span></span>
@@ -136,7 +123,6 @@
             </div>
         </header>
 
-        <!-- 頂部導覽與帳號狀態列 -->
         <div id="top-mode-bar" class="w-full max-w-6xl mb-3 flex flex-wrap items-center justify-between gap-2 bg-white px-4 py-2.5 rounded-2xl shadow-sm border border-slate-200">
             <div class="flex flex-wrap items-center gap-2">
                 <span class="text-sm sm:text-base font-black text-red-600">🔴 pokemiaya</span>
@@ -159,17 +145,27 @@
             </div>
         </div>
 
-        <!-- 全局通知訊息條 -->
         <div class="w-full max-w-6xl mb-3">
             <p id="message" class="text-xs sm:text-sm font-bold text-center text-slate-700 bg-white border border-slate-200 px-4 py-2 rounded-2xl shadow-xs truncate">
                 歡迎來到 pokemiaya！先採集球果與玉石製作精靈球吧！
             </p>
         </div>
 
-        <!-- 雙欄主容器 -->
         <div id="main-layout-grid" class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
 
-            <!-- ========================================================== -->
-            <!-- 左欄：🔴 精靈球極速製作工廠 -->
-            <!-- ========================================================== -->
+            <!-- 左欄：精靈球極速製作工廠 -->
             <section id="panel-factory" class="bg-white p-5 sm:p-6 rounded-2xl shadow-xl border-t-8 border-red-500 space-y-4">
+                <div class="text-center">
+                    <h2 class="text-xl sm:text-2xl font-black text-slate-800">🔴 精靈球極速製作工廠 🔴</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">量產精靈球、領取禮物、解鎖 2 分鐘掛機收成！</p>
+                </div>
+
+                <!-- 掛機收成按鈕（玩滿 2 分鐘解鎖，全額不除 3） -->
+                <div class="bg-orange-50 border border-orange-200 rounded-xl p-3 flex flex-wrap justify-between items-center gap-2">
+                    <div>
+                        <div class="text-xs font-black text-orange-800 flex items-center gap-1.5">
+                            <span>⏳ 大牙狸掛機收成（全額不除3）</span>
+                            <span id="afk-unlock-badge" class="text-[10px] bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full">🔒 未解鎖</span>
+                        </div>
+                        <p id="afk-status-text" class="text-[11px] text-slate-600 mt-0.5">累積遊玩滿 2 分鐘（120秒）即可解鎖掛機收成按鈕！</p>
+                    </div>
